@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+{% block title %}Self-Help Books - Book Haven{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <!-- Breadcrumbs -->
+    
+    <div class="row mb-4">
+      <div class="col-12 text-center">
+        <h2 class="section-title"><i class="fas fa-heart me-2"></i>Self-Help</h2>
+        <p class="section-subtitle">Personal development and growth</p>
+      </div>
+    </div>
+    <!-- Self-Help Slider -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="splide" aria-label="Self-Help Highlights Slider">
+          <div class="splide__track">
+            <ul class="splide__list">
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&h=500&fit=crop" alt="Self-Help A" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=500&fit=crop" alt="Self-Help B" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1483721310020-03333e577078?w=800&h=500&fit=crop" alt="Self-Help C" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=500&fit=crop" alt="Self-Help D" class="w-100 rounded-3 shadow-sm"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.querySelector('.splide');
+        if (el) {
+          var slider = new Splide(el, {
+            type: 'loop',
+            drag: 'free',
+            focus: 'center',
+            perPage: 3,
+            gap: '1rem',
+            arrows: true,
+            pagination: false,
+            autoScroll: { speed: 1.0, pauseOnHover: true },
+            breakpoints: { 992: { perPage: 2 }, 576: { perPage: 1 } }
+          });
+          slider.mount(window.splide && window.splide.Extensions ? window.splide.Extensions : undefined);
+        }
+      });
+    </script>
+    
+
+    
+
+    <!-- Featured Collections -->
+    <section class="section-padding">
+      <div class="row mb-3 w-100 mx-0">
+        <div class="col-12 text-center">
+          <h3 class="section-title"><i class="fas fa-layer-group me-2"></i>Featured Collections</h3>
+          <p class="section-subtitle">Curated self-help themes</p>
+        </div>
+      </div>
+      <div class="row g-4 w-100 mx-0 mb-2">
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=600&h=400&fit=crop" alt="Habits"/>
+            <div class="card-body"><div class="fw-semibold">Build Better Habits</div></div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600&h=400&fit=crop" alt="Mindfulness"/>
+            <div class="card-body"><div class="fw-semibold">Mindfulness & Calm</div></div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=600&h=400&fit=crop" alt="Productivity"/>
+            <div class="card-body"><div class="fw-semibold">Productivity Boost</div></div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1499244571948-7ccddb3583f1?w=600&h=400&fit=crop" alt="Wellness"/>
+            <div class="card-body"><div class="fw-semibold">Wellness & Health</div></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Books -->
+    <div class="row mb-3 w-100 mx-0">
+      <div class="col-12 text-center">
+        <h3 class="section-title"><i class="fas fa-book me-2"></i>Featured Books</h3>
+        <p class="section-subtitle">Editors' top picks</p>
+        <div class="mb-3">
+          <a href="{% url 'featured_books' %}" class="btn btn-outline-primary">
+            <i class="fas fa-star me-2"></i>View All Featured Books
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4 w-100 mx-0 mb-2">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Featured 1" src="https://images.unsplash.com/photo-1483721310020-03333e577078?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Mindset Mastery</h6>
+            <p class="card-text text-muted small">Shift your thinking, change your life.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Featured 2" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Habit Builder</h6>
+            <p class="card-text text-muted small">Small steps to big results.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Featured 3" src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Focus & Flow</h6>
+            <p class="card-text text-muted small">Deep work for modern life.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Featured 4" src="https://images.unsplash.com/photo-1499244571948-7ccddb3583f1?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Wellness Wins</h6>
+            <p class="card-text text-muted small">Balanced living, practical tips.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coming Soon -->
+    <div class="row mb-3 w-100 mx-0 mt-5">
+      <div class="col-12 text-center">
+        <h3 class="section-title"><i class="fas fa-hourglass-half me-2"></i>Coming Soon</h3>
+        <p class="section-subtitle">Inspiring titles arriving shortly</p>
+      </div>
+    </div>
+    <div class="row g-4 w-100 mx-0 mb-2">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 1" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">The Clarity Code</h6>
+            <p class="card-text text-muted small">Find focus in a noisy world.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 2" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Resilience Reset</h6>
+            <p class="card-text text-muted small">Bounce back stronger.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 3" src="https://images.unsplash.com/photo-1483721310020-03333e577078?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Purpose Pathways</h6>
+            <p class="card-text text-muted small">Navigate towards meaning.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 4" src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Calm & Courage</h6>
+            <p class="card-text text-muted small">Confidence with compassion.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+{% endblock %}

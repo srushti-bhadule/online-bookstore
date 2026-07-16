@@ -1,0 +1,347 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Login - Book Haven{% endblock %}
+
+{% block content %}
+<section class="admin-login-section section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-9">
+                <div class="admin-login-card bg-white rounded-3 shadow-lg p-5">
+                    <div class="text-center mb-4">
+                        <div class="admin-login-icon mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                        </div>
+                        <h2 class="fw-bold text-dark">Admin Access</h2>
+                        <p class="text-muted">Sign in to manage Book Haven</p>
+                    </div>
+
+                    <form method="POST" class="admin-login-form">
+                        {% csrf_token %}
+                        
+                        <div class="form-group mb-3">
+                            <label for="username" class="form-label fw-semibold">
+                                <i class="fas fa-user-shield me-2"></i>Admin Username
+                            </label>
+                            <input type="text" 
+                                   class="form-control form-control-lg" 
+                                   id="username" 
+                                   name="username" 
+                                   placeholder="Enter admin username" 
+                                   required>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label for="password" class="form-label fw-semibold">
+                                <i class="fas fa-lock me-2"></i>Password
+                            </label>
+                            <div class="password-input-group">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fas fa-lock text-muted"></i>
+                                    </span>
+                                    <input type="password" 
+                                           class="form-control form-control-lg border-start-0" 
+                                           id="password" 
+                                           name="password" 
+                                           placeholder="Enter admin password" 
+                                           required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label text-muted" for="rememberMe">
+                                        Remember this device
+                                    </label>
+                                </div>
+                                <a href="#" class="text-decoration-none text-primary">Forgot password?</a>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-custom btn-lg w-100 mb-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>Access Admin Panel
+                        </button>
+
+                        <div class="text-center">
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-info-circle me-2"></i>
+                                This area is restricted to authorized personnel only
+                            </p>
+                        </div>
+                    </form>
+
+                    <div class="divider my-4">
+                        <span class="divider-text">or</span>
+                    </div>
+
+                    <div class="text-center">
+                        <a href="{% url 'index' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.admin-login-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: calc(100vh - 200px);
+}
+
+.admin-login-card {
+    border: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.admin-login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.admin-login-icon {
+    color: var(--primary-color);
+}
+
+.form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(44, 85, 48, 0.25);
+}
+
+.form-label {
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.password-input-group {
+    position: relative;
+}
+
+.password-toggle {
+    border: 2px solid #e9ecef;
+    border-left: none;
+    background: var(--bg-white);
+    color: var(--text-light);
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    border-radius: 0 10px 10px 0;
+    min-width: 50px;
+    position: relative;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.password-toggle:hover {
+    color: var(--primary-color);
+}
+
+.password-toggle:focus {
+    box-shadow: none;
+}
+
+/* Input group alignment for password field */
+.password-input-group .input-group .form-control {
+    border-radius: 0;
+    border-right: none;
+}
+.password-input-group .input-group .input-group-text {
+    border: 2px solid #e9ecef;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.divider {
+    position: relative;
+    text-align: center;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e9ecef;
+}
+
+.divider-text {
+    background: white;
+    padding: 0 1rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .admin-login-card {
+        padding: 2rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-login-section {
+        padding: 2rem 0;
+    }
+    
+    .admin-login-card {
+        padding: 1.5rem !important;
+        margin: 0 1rem;
+    }
+}
+
+/* Animation */
+.admin-login-card {
+    animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Focus states */
+.form-control:focus {
+    transform: translateY(-2px);
+}
+
+.btn-custom:focus {
+    box-shadow: 0 0 0 0.2rem rgba(44, 85, 48, 0.25);
+}
+
+/* Security indicator */
+.admin-login-card::after {
+    content: '🔒 SECURE';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--success);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 15px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+/* Hide native Edge/IE password reveal to avoid duplicate eye icon */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* Disable validation background icons inside password field */
+.password-input-group .form-control.is-valid,
+.password-input-group .form-control.is-invalid {
+    background-image: none;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordInput = document.getElementById('password');
+
+    // Form validation enhancement
+    const form = document.querySelector('.admin-login-form');
+    const inputs = form.querySelectorAll('input[required]');
+
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            if (this.value.trim() === '') {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            }
+        });
+
+        input.addEventListener('input', function() {
+            if (this.classList.contains('is-invalid')) {
+                this.classList.remove('is-invalid');
+            }
+        });
+    });
+
+    // Smooth form submission
+    form.addEventListener('submit', function(e) {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Authenticating...';
+        submitBtn.disabled = true;
+        
+        // Re-enable after 3 seconds if there's an error
+        setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }, 3000);
+    });
+
+    // Add security features
+    let loginAttempts = 0;
+    const maxAttempts = 3;
+    
+    form.addEventListener('submit', function(e) {
+        loginAttempts++;
+        
+        if (loginAttempts >= maxAttempts) {
+            // Add CAPTCHA or delay
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-clock me-2"></i>Please wait...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Access Admin Panel';
+                submitBtn.disabled = false;
+                loginAttempts = 0;
+            }, 30000); // 30 second delay
+        }
+    });
+
+    // Add keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            form.submit();
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,350 @@
+{% extends 'base.html' %}
+
+{% block title %}User Profile - Book Haven{% endblock %}
+
+{% block content %}
+<section class="profile-section section-padding">
+    <div class="container">
+        <div class="row">
+            <!-- Profile Sidebar -->
+            <div class="col-lg-4 col-md-5">
+                <div class="profile-sidebar bg-white rounded-4 shadow-lg p-4 mb-4">
+                    <div class="text-center mb-4">
+                        {% if user.profile_picture %}
+                            <img src="{{ user.profile_picture.url }}" alt="Profile Picture" class="profile-img rounded-circle mb-3" width="120" height="120">
+                        {% else %}
+                            <div class="profile-placeholder rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
+                                <i class="fas fa-user fa-3x text-muted"></i>
+                            </div>
+                        {% endif %}
+                        <h4 class="fw-bold">{{ user.get_full_name|default:user.username }}</h4>
+                        <p class="text-muted">{{ user.email }}</p>
+                        <span class="badge bg-primary">{{ user.get_user_type_display }}</span>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item d-flex justify-content-between mb-2">
+                            <span>Member Since:</span>
+                            <span>{{ user.date_joined|date:"M Y" }}</span>
+                        </div>
+                        <div class="stat-item d-flex justify-content-between mb-2">
+                            <span>Last Login:</span>
+                            <span>{{ user.last_login|date:"M d, Y" }}</span>
+                        </div>
+                        {% if user.phone_number %}
+                        <div class="stat-item d-flex justify-content-between mb-2">
+                            <span>Phone:</span>
+                            <span>{{ user.phone_number }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="profile-actions mt-4">
+                        <a href="{% url 'edit_profile' %}" class="btn btn-primary w-100 mb-2">
+                            <i class="fas fa-edit me-2"></i>Edit Profile
+                        </a>
+                        <a href="{% url 'change_password' %}" class="btn btn-outline-secondary w-100 mb-2">
+                            <i class="fas fa-key me-2"></i>Change Password
+                        </a>
+                        <a href="{% url 'logout' %}" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Content -->
+            <div class="col-lg-8 col-md-7">
+                <div class="profile-content">
+                    <!-- Personal Information -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-user me-2"></i>Personal Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">First Name:</label>
+                                        <p class="mb-0">{{ user.first_name|default:"Not provided" }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">Last Name:</label>
+                                        <p class="mb-0">{{ user.last_name|default:"Not provided" }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">Email:</label>
+                                        <p class="mb-0">{{ user.email }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">Username:</label>
+                                        <p class="mb-0">{{ user.username }}</p>
+                                    </div>
+                                </div>
+                                {% if user.date_of_birth %}
+                                <div class="col-md-6">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">Date of Birth:</label>
+                                        <p class="mb-0">{{ user.date_of_birth|date:"F d, Y" }}</p>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if user.bio %}
+                                <div class="col-12">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">Bio:</label>
+                                        <p class="mb-0">{{ user.bio }}</p>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Address Information -->
+                    {% if profile.address or profile.city or profile.state or profile.country %}
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-map-marker-alt me-2"></i>Address Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                {% if profile.address %}
+                                <div class="col-12">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">Address:</label>
+                                        <p class="mb-0">{{ profile.address }}</p>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if profile.city %}
+                                <div class="col-md-6">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">City:</label>
+                                        <p class="mb-0">{{ profile.city }}</p>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if profile.state %}
+                                <div class="col-md-6">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">State:</label>
+                                        <p class="mb-0">{{ profile.state }}</p>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if profile.country %}
+                                <div class="col-md-6">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">Country:</label>
+                                        <p class="mb-0">{{ profile.country }}</p>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if profile.postal_code %}
+                                <div class="col-md-6">
+                                    <div class="info-item mb-3">
+                                        <label class="fw-bold text-muted">Postal Code:</label>
+                                        <p class="mb-0">{{ profile.postal_code }}</p>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Social Media Links -->
+                    {% if profile.website or profile.linkedin or profile.twitter or profile.facebook %}
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-share-alt me-2"></i>Social Media
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="social-links">
+                                {% if profile.website %}
+                                <a href="{{ profile.website }}" target="_blank" class="btn btn-outline-primary me-2 mb-2">
+                                    <i class="fas fa-globe me-2"></i>Website
+                                </a>
+                                {% endif %}
+                                {% if profile.linkedin %}
+                                <a href="{{ profile.linkedin }}" target="_blank" class="btn btn-outline-primary me-2 mb-2">
+                                    <i class="fab fa-linkedin me-2"></i>LinkedIn
+                                </a>
+                                {% endif %}
+                                {% if profile.twitter %}
+                                <a href="{{ profile.twitter }}" target="_blank" class="btn btn-outline-primary me-2 mb-2">
+                                    <i class="fab fa-twitter me-2"></i>Twitter
+                                </a>
+                                {% endif %}
+                                {% if profile.facebook %}
+                                <a href="{{ profile.facebook }}" target="_blank" class="btn btn-outline-primary me-2 mb-2">
+                                    <i class="fab fa-facebook me-2"></i>Facebook
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Account Preferences -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-cog me-2"></i>Account Preferences
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="preference-item mb-3">
+                                        <label class="fw-bold text-muted">Newsletter:</label>
+                                        <p class="mb-0">
+                                            {% if profile.newsletter_subscription %}
+                                                <span class="badge bg-success">Subscribed</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">Not Subscribed</span>
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="preference-item mb-3">
+                                        <label class="fw-bold text-muted">Email Notifications:</label>
+                                        <p class="mb-0">
+                                            {% if profile.email_notifications %}
+                                                <span class="badge bg-success">Enabled</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">Disabled</span>
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="preference-item mb-3">
+                                        <label class="fw-bold text-muted">Profile Visibility:</label>
+                                        <p class="mb-0">
+                                            <span class="badge bg-primary">{{ profile.get_profile_visibility_display }}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.profile-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: calc(100vh - 200px);
+}
+
+.profile-sidebar {
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.profile-sidebar:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.profile-img {
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.profile-placeholder {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    border: 4px solid #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.profile-stats .stat-item {
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f1f3f4;
+    padding-bottom: 0.5rem;
+}
+
+.profile-stats .stat-item:last-child {
+    border-bottom: none;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.info-item label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.social-links a {
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-2px);
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .profile-sidebar {
+        margin-bottom: 2rem;
+    }
+    
+    .card {
+        margin-bottom: 1.5rem;
+    }
+}
+</style>
+{% endblock %}

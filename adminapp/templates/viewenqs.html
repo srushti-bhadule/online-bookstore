@@ -1,0 +1,318 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block admin %}
+<div class="admin-dashboard">
+    <!-- Header Section -->
+    <div class="welcome-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">📧 Customer Enquiries</h1>
+                <p class="mb-0">Manage and respond to customer inquiries and feedback</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{% url 'adminapp:admindash' %}" class="btn btn-light btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-primary text-white">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-envelope fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h3 class="mb-0">{{ enquiries|length }}</h3>
+                        <p class="mb-0">Total Enquiries</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-success text-white">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h3 class="mb-0">0</h3>
+                        <p class="mb-0">Responded</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-warning text-white">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h3 class="mb-0">{{ enquiries|length }}</h3>
+                        <p class="mb-0">Pending</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-info text-white">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h3 class="mb-0">{{ enquiries|length }}</h3>
+                        <p class="mb-0">Unique Customers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enquiries Table -->
+    <div class="card-custom">
+        <div class="card-header bg-white py-3">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list me-2"></i>All Enquiries
+                    </h5>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="input-group" style="max-width: 300px; margin-left: auto;">
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search enquiries...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            {% if enquiries %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="enquiriesTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="px-3">ID</th>
+                                <th class="px-3">Customer</th>
+                                <th class="px-3">Message</th>
+                                <th class="px-3">Date</th>
+                                <th class="px-3">Status</th>
+                                <th class="px-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for enquiry in enquiries %}
+                            <tr>
+                                <td class="px-3">
+                                    <span class="badge bg-secondary">#{{ enquiry.id }}</span>
+                                </td>
+                                <td class="px-3">
+                                    <div>
+                                        <strong>{{ enquiry.name }}</strong>
+                                        <br><small class="text-muted">{{ enquiry.email }}</small>
+                                    </div>
+                                </td>
+                                <td class="px-3">
+                                    <div class="enquiry-message">
+                                        <p class="mb-0">{{ enquiry.message|truncatechars:100 }}</p>
+                                        {% if enquiry.message|length > 100 %}
+                                            <button class="btn btn-link btn-sm p-0" 
+                                                    onclick="showFullMessage('{{ enquiry.message|escapejs }}', '{{ enquiry.name }}')">
+                                                Read more...
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                                <td class="px-3">
+                                    <div>
+                                        <strong>{{ enquiry.created_at|date:"M d, Y" }}</strong>
+                                        <br><small class="text-muted">{{ enquiry.created_at|date:"H:i" }}</small>
+                                    </div>
+                                </td>
+                                <td class="px-3">
+                                    <span class="badge bg-warning">Pending</span>
+                                </td>
+                                <td class="px-3 text-center">
+                                    <div class="btn-group" role="group">
+                                        <button type="button" 
+                                                class="btn btn-sm btn-outline-primary view-enquiry-btn"
+                                                data-id="{{ enquiry.id }}"
+                                                data-name="{{ enquiry.name }}"
+                                                data-email="{{ enquiry.email }}"
+                                                data-message="{{ enquiry.message|escapejs }}"
+                                                data-date="{{ enquiry.created_at|date:'M d, Y H:i' }}"
+                                                title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button type="button" 
+                                                class="btn btn-sm btn-outline-success" 
+                                                onclick="markAsResponded({{ enquiry.id }})"
+                                                title="Mark as Responded">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button type="button" 
+                                                class="btn btn-sm btn-outline-danger" 
+                                                onclick="deleteEnquiry({{ enquiry.id }}, '{{ enquiry.name }}')"
+                                                title="Delete Enquiry">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <div class="text-muted">
+                        <i class="fas fa-inbox fa-3x mb-3"></i>
+                        <h5>No enquiries found</h5>
+                        <p>Great! All customer inquiries have been handled.</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- View Enquiry Modal -->
+<div class="modal fade" id="viewEnquiryModal" tabindex="-1" aria-labelledby="viewEnquiryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewEnquiryModalLabel">Enquiry Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Customer Information</h6>
+                        <p><strong>Name:</strong> <span id="modalCustomerName"></span></p>
+                        <p><strong>Email:</strong> <span id="modalCustomerEmail"></span></p>
+                        <p><strong>Date:</strong> <span id="modalEnquiryDate"></span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Message</h6>
+                        <div class="border rounded p-3 bg-light">
+                            <p id="modalEnquiryMessage" class="mb-0"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a href="#" id="modalReplyEmail" class="btn btn-primary">
+                    <i class="fas fa-reply me-2"></i>Reply via Email
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the enquiry from "<strong id="enquiryName"></strong>"?</p>
+                <p class="text-danger"><small>This action cannot be undone.</small></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <a href="#" id="confirmDelete" class="btn btn-danger">Delete Enquiry</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Search functionality
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    const searchTerm = this.value.toLowerCase();
+    const table = document.getElementById('enquiriesTable');
+    if (!table) return;
+    
+    const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+    for (let row of rows) {
+        const name = row.cells[1].textContent.toLowerCase();
+        const email = row.cells[1].textContent.toLowerCase();
+        const message = row.cells[2].textContent.toLowerCase();
+        
+        if (name.includes(searchTerm) || email.includes(searchTerm) || message.includes(searchTerm)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    }
+});
+
+// View enquiry details
+function viewEnquiry(id, name, email, message, date) {
+    document.getElementById('modalCustomerName').textContent = name;
+    document.getElementById('modalCustomerEmail').textContent = email;
+    document.getElementById('modalEnquiryMessage').textContent = message;
+    document.getElementById('modalEnquiryDate').textContent = date;
+    document.getElementById('modalReplyEmail').href = `mailto:${email}?subject=Re: Your Enquiry`;
+    
+    const viewModal = new bootstrap.Modal(document.getElementById('viewEnquiryModal'));
+    viewModal.show();
+}
+
+// Mark as responded
+function markAsResponded(id) {
+    if (confirm('Mark this enquiry as responded?')) {
+        // Here you would typically make an AJAX call to update the status
+        // For now, we'll just show a success message
+        alert('Enquiry marked as responded!');
+        // You can add AJAX functionality here later
+    }
+}
+
+// Delete confirmation
+function deleteEnquiry(enquiryId, enquiryName) {
+    document.getElementById('enquiryName').textContent = enquiryName;
+    document.getElementById('confirmDelete').href = `/adminapp/delete-enquiry/${enquiryId}/`;
+    
+    const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    deleteModal.show();
+}
+
+// Show full message
+function showFullMessage(message, customerName) {
+    alert(`Full message from ${customerName}:\n\n${message}`);
+}
+
+// Initialize tooltips and event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+    
+    // Add event listeners for view enquiry buttons
+    document.querySelectorAll('.view-enquiry-btn').forEach(function(button) {
+        button.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const name = this.getAttribute('data-name');
+            const email = this.getAttribute('data-email');
+            const message = this.getAttribute('data-message');
+            const date = this.getAttribute('data-date');
+            viewEnquiry(id, name, email, message, date);
+        });
+    });
+});
+</script>
+{% endblock %} 

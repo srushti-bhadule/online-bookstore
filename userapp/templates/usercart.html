@@ -1,0 +1,73 @@
+{% extends 'userbase.html' %}
+{% block user %}
+<div class="container-fluid">
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="ud-card">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <h4 class="mb-0">My Cart</h4>
+          <a href="{% url 'featured_books' %}" class="btn btn-outline-secondary btn-sm">Continue Shopping</a>
+        </div>
+
+        {% if cart_items %}
+          <ul class="list-group list-group-flush">
+            {% for item in cart_items %}
+              <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="rounded bg-light" style="width:48px;height:48px;"></div>
+                  <div>
+                    <div class="fw-semibold">{{ item.name|default:item }}</div>
+                    {% if item.author %}
+                      <div class="text-muted small">by {{ item.author }}</div>
+                    {% endif %}
+                    {% if item.price %}
+                      <div class="small text-muted">Unit: ₹{{ item.price }}</div>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <div class="input-group input-group-sm" style="width: 160px;">
+                    <a class="btn btn-outline-secondary" href="{% url 'userapp:cart_item_decrement' item.id %}" title="Decrease">
+                      <i class="fas fa-minus"></i>
+                    </a>
+                    <span class="form-control text-center bg-white">{{ item.quantity }}</span>
+                    <a class="btn btn-outline-secondary" href="{% url 'userapp:cart_item_increment' item.id %}" title="Increase">
+                      <i class="fas fa-plus"></i>
+                    </a>
+                  </div>
+
+                  <div class="text-end">
+                    <div class="fw-semibold">₹{{ item.subtotal }}</div>
+                    <div class="small text-muted">Subtotal</div>
+                  </div>
+
+                  <a class="btn btn-outline-danger btn-sm" href="{% url 'userapp:cart_item_remove' item.id %}" title="Remove">
+                    <i class="fas fa-trash-alt"></i>
+                  </a>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-3">
+            <div class="fs-5 fw-semibold">Total: ₹{{ total_amount }}</div>
+            <div class="d-flex gap-2">
+              <a href="{% url 'featured_books' %}" class="btn btn-outline-secondary">Continue Shopping</a>
+              <a href="{% url 'userapp:checkout' %}" class="btn btn-ud-primary">Checkout</a>
+            </div>
+          </div>
+        {% else %}
+          <div class="text-center py-5">
+            <div class="display-6 mb-2">🛒</div>
+            <h5>Your cart is empty</h5>
+            <div class="text-muted mb-3">Start adding items to see them here.</div>
+            <a href="{% url 'featured_books' %}" class="btn btn-ud-primary">Browse Books</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

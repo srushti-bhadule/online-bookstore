@@ -1,0 +1,51 @@
+{% extends 'userbase.html' %}
+{% block user %}
+<div class="container-fluid">
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="ud-card d-flex align-items-center justify-content-between flex-wrap">
+        <div>
+          <div class="text-muted small">Welcome back</div>
+          <h4 class="mb-0">{{ user.first_name|default:user.username }}</h4>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="{% url 'userapp:profile' %}" class="btn btn-outline-secondary">View Profile</a>
+          <a href="{% url 'userapp:cart' %}" class="btn btn-ud-primary">Go to Cart</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="ud-card text-center">
+        <div class="text-muted">Cart Items</div>
+        <div class="display-6">{% if cart_count %}{{ cart_count }}{% else %}—{% endif %}</div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="ud-card text-center">
+        <div class="text-muted">Orders</div>
+        <div class="display-6">{% if orders_count %}{{ orders_count }}{% else %}—{% endif %}</div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="ud-card text-center">
+        <div class="text-muted">Messages</div>
+        <div class="display-6">{% if messages_count %}{{ messages_count }}{% else %}—{% endif %}</div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="ud-card">
+        <h5 class="mb-3">Quick Actions</h5>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'userapp:profile' %}" class="btn btn-outline-secondary"><i class="ti ti-user me-1"></i> Edit Profile</a>
+          <a href="{% url 'userapp:change_password' %}" class="btn btn-outline-secondary"><i class="ti ti-lock me-1"></i> Change Password</a>
+          <a href="{% url 'featured_books' %}" class="btn btn-outline-warning"><i class="fas fa-star me-1"></i> Featured Books</a>
+          <a href="{% url 'userapp:cart' %}" class="btn btn-ud-primary"><i class="ti ti-shopping-cart me-1"></i> View Cart</a>
+          <a href="{% url 'userapp:logout_confirm' %}" class="btn btn-outline-danger"><i class="ti ti-power me-1"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,623 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Book Haven{% endblock %}
+
+{% block content %}
+<section class="login-section section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-9">
+                <div class="login-card bg-white rounded-4 shadow-lg p-5">
+                    <div class="text-center mb-4">
+                        <div class="login-icon mb-3">
+                            <i class="fas fa-book-open fa-3x text-primary"></i>
+                        </div>
+                        <h2 class="fw-bold text-dark">Welcome Back</h2>
+                        <p class="text-muted">Sign in to your Book Haven account</p>
+                    </div>
+
+                    <form method="POST" class="login-form">
+                        {% csrf_token %}
+                        
+                        <div class="form-group mb-4">
+                            <label for="username" class="form-label fw-semibold">
+                                <i class="fas fa-user-circle me-2 text-primary"></i>Username
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fas fa-user text-muted"></i>
+                                </span>
+                                <input type="text" 
+                                       class="form-control form-control-lg border-start-0" 
+                                       id="username" 
+                                       name="username" 
+                                       placeholder="Enter your username" 
+                                       required>
+                            </div>
+                        </div>
+
+                                                 <div class="form-group mb-4">
+                             <label for="password" class="form-label fw-semibold">
+                                 <i class="fas fa-shield-alt me-2 text-primary"></i>Password
+                             </label>
+                             <div class="password-input-group">
+                                 <div class="input-group">
+                                     <span class="input-group-text bg-light border-end-0">
+                                         <i class="fas fa-lock text-muted"></i>
+                                     </span>
+                                     <input type="password" 
+                                            class="form-control form-control-lg border-start-0" 
+                                            id="password" 
+                                            name="password" 
+                                            placeholder="Enter your password" 
+                                            required>
+                                 </div>
+                             </div>
+                         </div>
+                        
+
+                        <div class="form-group mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe" name="remember_me">
+                                    <label class="form-check-label text-muted" for="rememberMe">
+                                        <i class="fas fa-check-circle me-1"></i>Remember me
+                                    </label>
+                                </div>
+                                <a href="#" class="text-decoration-none text-primary">
+                                    <i class="fas fa-key me-1"></i>Forgot password?
+                                </a>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-custom btn-lg w-100 mb-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </button>
+
+                        <div class="text-center">
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-user-plus me-1"></i>Don't have an account? 
+                                <a href="{% url 'register' %}" class="text-decoration-none fw-semibold">
+                                    Sign up here
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+
+                    <div class="divider my-4">
+                        <span class="divider-text">
+                            <i class="fas fa-ellipsis-h me-2"></i>or continue with<i class="fas fa-ellipsis-h ms-2"></i>
+                        </span>
+                    </div>
+
+                    <div class="social-login">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <button class="btn btn-outline-danger w-100 social-btn">
+                                    <i class="fab fa-google me-2"></i>Google
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-outline-primary w-100 social-btn">
+                                    <i class="fab fa-facebook-f me-2"></i>Facebook
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+:root {
+    --primary-color: #2c5530;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+    --border-color: #dee2e6;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+    --shadow-heavy: rgba(0, 0, 0, 0.2);
+}
+
+.login-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: calc(100vh - 200px);
+    padding: 3rem 0;
+}
+
+.login-card {
+    border: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.login-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px var(--shadow-medium);
+}
+
+.login-icon {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.login-icon i {
+    filter: drop-shadow(0 4px 8px var(--shadow-light));
+}
+
+/* Form Controls */
+.form-control {
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.875rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    background: #fff;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(44, 85, 48, 0.15);
+    background: #fff;
+}
+
+.form-label {
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-label i {
+    width: 1.25rem;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Input Groups */
+.input-group {
+    border-radius: 12px;
+    overflow: visible;
+    box-shadow: 0 2px 8px var(--shadow-light);
+    position: relative;
+}
+
+.input-group-text {
+    border: 2px solid var(--border-color);
+    background: var(--light-color);
+    color: var(--text-light);
+    font-size: 1rem;
+    padding: 0.875rem 1rem;
+    border-right: none;
+}
+
+.input-group .form-control {
+    border-left: none;
+    border-radius: 0;
+}
+
+.password-input-group .input-group .form-control {
+    border-radius: 0;
+    border-right: none;
+}
+
+.input-group .form-control:focus {
+    border-left: none;
+    box-shadow: none;
+}
+
+/* Password Field */
+.password-input-group {
+    position: relative;
+}
+
+.password-toggle {
+    border: 2px solid var(--border-color);
+    border-left: none;
+    background: var(--light-color);
+    color: var(--text-light);
+    padding: 0.875rem 1rem;
+    transition: all 0.3s ease;
+    border-radius: 0 12px 12px 0;
+    min-width: 50px;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.password-toggle:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.password-toggle:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.password-toggle i {
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+.password-toggle:hover i {
+    transform: scale(1.1);
+}
+
+/* Remove extra space reserved for eye toggle and hide any residual eye icons */
+.password-input-group .input-group .form-control {
+    padding-right: 1rem; /* no toggle, normal padding */
+}
+.password-input-group .input-group .input-group-text,
+.password-input-group .input-group .password-toggle {
+    height: 100%;
+}
+.password-input-group .input-group .password-toggle {
+    display: none !important; /* ensure any toggle is hidden */
+}
+/* In case an icon gets injected, hide eye icons within password group */
+.password-input-group i.fa-eye,
+.password-input-group i.fa-eye-slash {
+    display: none !important;
+}
+
+/* Checkbox */
+.form-check-input {
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.2rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(44, 85, 48, 0.15);
+}
+
+.form-check-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* Custom Button */
+.btn-custom {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1e3a22 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow-medium);
+}
+
+.btn-custom:hover {
+    background: linear-gradient(135deg, #1e3a22 0%, var(--primary-color) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--shadow-heavy);
+}
+
+.btn-custom:focus {
+    box-shadow: 0 0 0 0.25rem rgba(44, 85, 48, 0.25);
+}
+
+/* Divider */
+.divider {
+    position: relative;
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.divider-text {
+    background: white;
+    padding: 0 1.5rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.divider-text i {
+    color: var(--primary-color);
+}
+
+/* Social Login */
+.social-login .btn {
+    border-radius: 12px;
+    padding: 0.875rem 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-width: 2px;
+    font-size: 0.95rem;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+.social-btn i {
+    font-size: 1.1rem;
+}
+
+/* Links */
+a {
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-color) !important;
+    transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 2.5rem !important;
+        margin: 0 1rem;
+    }
+    
+    .social-login .btn {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+    
+    .login-section {
+        padding: 2rem 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .login-section {
+        padding: 1.5rem 0;
+    }
+    
+    .login-card {
+        padding: 2rem !important;
+        margin: 0 0.5rem;
+    }
+    
+    .social-login .col-6 {
+        width: 100%;
+        margin-bottom: 0.75rem;
+    }
+    
+    .btn-custom {
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Animations */
+.login-card {
+    animation: slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Focus States */
+.form-control:focus {
+    transform: translateY(-1px);
+}
+
+.btn:focus {
+    box-shadow: 0 0 0 0.25rem rgba(44, 85, 48, 0.25);
+}
+
+/* Icon Enhancements */
+.fas, .fab {
+    transition: all 0.3s ease;
+}
+
+.form-label i:hover {
+    transform: scale(1.1);
+    color: var(--primary-color);
+}
+
+.social-btn:hover i {
+    transform: scale(1.1);
+}
+
+/* Hide native Edge/IE password reveal to avoid duplicate eye icon */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* Loading States */
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Success/Error States */
+.form-control.is-valid {
+    border-color: var(--success-color);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right calc(0.375em + 0.1875rem) center;
+    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger-color);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23dc3545' viewBox='-2 -2 7 7'%3e%3cpath stroke='%23dc3545' d='M0 0l3 3m0-3L0 3'/%3e%3ccircle r='.5'/%3e%3ccircle cx='3' r='.5'/%3e%3ccircle cy='3' r='.5'/%3e%3ccircle cx='3' cy='3' r='.5'/%3e%3c/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right calc(0.375em + 0.1875rem) center;
+    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+}
+
+/* Do not show validation icons inside password field to avoid double icon with eye */
+.password-input-group .form-control.is-valid,
+.password-input-group .form-control.is-invalid {
+    background-image: none;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordInput = document.getElementById('password');
+
+    // Form validation enhancement
+    const form = document.querySelector('.login-form');
+    const inputs = form.querySelectorAll('input[required]');
+
+    inputs.forEach(input => {
+        // Real-time validation
+        input.addEventListener('input', function() {
+            validateField(this);
+        });
+
+        // Blur validation
+        input.addEventListener('blur', function() {
+            validateField(this);
+        });
+
+        // Focus enhancement
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+    });
+
+    function validateField(field) {
+        const value = field.value.trim();
+        
+        if (value === '') {
+            field.classList.remove('is-valid');
+            field.classList.add('is-invalid');
+        } else {
+            field.classList.remove('is-invalid');
+            field.classList.add('is-valid');
+        }
+    }
+
+    // Submit: let server handle validation and messages. Optional: disable button to prevent double submit.
+    form.addEventListener('submit', function() {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.classList.add('btn-loading');
+        submitBtn.disabled = true;
+    });
+
+    // Notification system
+    function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+        notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        notification.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'} me-2"></i>
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 5000);
+    }
+
+    // Enhanced input interactions
+    inputs.forEach(input => {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const nextInput = this.parentElement.nextElementSibling?.querySelector('input');
+                if (nextInput) {
+                    nextInput.focus();
+                } else {
+                    form.querySelector('button[type="submit"]').focus();
+                }
+            }
+        });
+    });
+
+    // Password strength indicator (optional enhancement)
+    passwordInput.addEventListener('input', function() {
+        const value = this.value;
+        let strength = 0;
+        
+        if (value.length >= 8) strength++;
+        if (/[a-z]/.test(value)) strength++;
+        if (/[A-Z]/.test(value)) strength++;
+        if (/[0-9]/.test(value)) strength++;
+        if (/[^A-Za-z0-9]/.test(value)) strength++;
+        
+        // You can add visual strength indicator here
+        this.style.borderColor = strength < 3 ? '#dc3545' : strength < 4 ? '#ffc107' : '#28a745';
+    });
+
+    // Add some interactive effects
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+    });
+});
+</script>
+{% endblock %}

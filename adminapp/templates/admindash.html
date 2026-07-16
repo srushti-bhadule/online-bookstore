@@ -1,0 +1,674 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block admin %}
+<div class="admin-dashboard">
+    <!-- Welcome Header -->
+    <div class="welcome-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="welcome-title mb-2">
+                    <i class="fas fa-tachometer-alt me-3"></i>Welcome back, {{ admin_username }}!
+                </h1>
+                <p class="welcome-subtitle text-muted mb-0">
+                    Here's an overview of your bookstore's performance and key metrics
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="current-time">
+                    <i class="fas fa-clock me-2"></i>
+                    <span id="currentTime"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-section mb-4">
+        <div class="row g-4">
+            <div class="col-xl-3 col-lg-6 col-md-6">
+                <div class="stat-card bg-primary text-white">
+                    <div class="stat-card-body">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-book fa-2x"></i>
+                        </div>
+                        <div class="stat-card-content">
+                            <h3 class="stat-card-number">{{ books_count|default:"0" }}</h3>
+                            <p class="stat-card-label">Total Books</p>
+                        </div>
+                    </div>
+                    <div class="stat-card-footer">
+                        <small><i class="fas fa-arrow-up me-1"></i>12% from last month</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-lg-6 col-md-6">
+                <div class="stat-card bg-success text-white">
+                    <div class="stat-card-body">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-tags fa-2x"></i>
+                        </div>
+                        <div class="stat-card-content">
+                            <h3 class="stat-card-number">{{ categories_count|default:"0" }}</h3>
+                            <p class="stat-card-label">Categories</p>
+                        </div>
+                    </div>
+                    <div class="stat-card-footer">
+                        <small><i class="fas fa-arrow-up me-1"></i>8% from last month</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-lg-6 col-md-6">
+                <div class="stat-card bg-warning text-white">
+                    <div class="stat-card-body">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-envelope fa-2x"></i>
+                        </div>
+                        <div class="stat-card-content">
+                            <h3 class="stat-card-number">{{ enquiries_count|default:"0" }}</h3>
+                            <p class="stat-card-label">Enquiries</p>
+                        </div>
+                    </div>
+                    <div class="stat-card-footer">
+                        <small><i class="fas fa-arrow-down me-1"></i>3% from last month</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-lg-6 col-md-6">
+                <div class="stat-card bg-info text-white">
+                    <div class="stat-card-body">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-users fa-2x"></i>
+                        </div>
+                        <div class="stat-card-content">
+                            <h3 class="stat-card-number">{{ users_count|default:"0" }}</h3>
+                            <p class="stat-card-label">Registered Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card-footer">
+                        <small><i class="fas fa-arrow-up me-1"></i>15% from last month</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts and Analytics -->
+    <div class="analytics-section mb-4">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h5 class="chart-card-title">
+                            <i class="fas fa-chart-line me-2"></i>Monthly Book Sales
+                        </h5>
+                        <div class="chart-card-actions">
+                            <select class="form-select form-select-sm">
+                                <option>Last 6 Months</option>
+                                <option>Last Year</option>
+                                <option>All Time</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-card-body">
+                        <div class="chart-placeholder">
+                            <div class="chart-content text-center p-5">
+                                <i class="fas fa-chart-line fa-4x text-muted mb-3"></i>
+                                <h6 class="text-muted">Sales Analytics Chart</h6>
+                                <p class="text-muted small">Chart.js integration would display here</p>
+                                <div class="chart-stats row g-3 mt-3">
+                                    <div class="col-4">
+                                        <div class="chart-stat">
+                                            <h6 class="text-success mb-1">$12,450</h6>
+                                            <small class="text-muted">This Month</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="chart-stat">
+                                            <h6 class="text-primary mb-1">$98,230</h6>
+                                            <small class="text-muted">This Year</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="chart-stat">
+                                            <h6 class="text-warning mb-1">+23%</h6>
+                                            <small class="text-muted">Growth</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h5 class="chart-card-title">
+                            <i class="fas fa-chart-pie me-2"></i>Category Distribution
+                        </h5>
+                    </div>
+                    <div class="chart-card-body">
+                        <div class="category-stats">
+                            <div class="category-stat-item d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="category-color bg-primary me-3"></div>
+                                    <span>Fiction</span>
+                                </div>
+                                <span class="fw-bold">35%</span>
+                            </div>
+                            <div class="category-stat-item d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="category-color bg-success me-3"></div>
+                                    <span>Non-Fiction</span>
+                                </div>
+                                <span class="fw-bold">28%</span>
+                            </div>
+                            <div class="category-stat-item d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="category-color bg-warning me-3"></div>
+                                    <span>Academic</span>
+                                </div>
+                                <span class="fw-bold">22%</span>
+                            </div>
+                            <div class="category-stat-item d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="category-color bg-info me-3"></div>
+                                    <span>Children</span>
+                                </div>
+                                <span class="fw-bold">15%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity and Quick Actions -->
+    <div class="activity-section">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="activity-card">
+                    <div class="activity-card-header">
+                        <h5 class="activity-card-title">
+                            <i class="fas fa-history me-2"></i>Recent Activity
+                        </h5>
+                    </div>
+                    <div class="activity-card-body">
+                        <div class="activity-list">
+                            <div class="activity-item d-flex align-items-start mb-3">
+                                <div class="activity-icon bg-success text-white rounded-circle me-3">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="mb-1"><strong>New book added:</strong> "The Great Adventure" by John Smith</p>
+                                    <small class="text-muted">2 hours ago</small>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item d-flex align-items-start mb-3">
+                                <div class="activity-icon bg-primary text-white rounded-circle me-3">
+                                    <i class="fas fa-tag"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="mb-1"><strong>New category created:</strong> "Science Fiction"</p>
+                                    <small class="text-muted">5 hours ago</small>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item d-flex align-items-start mb-3">
+                                <div class="activity-icon bg-warning text-white rounded-circle me-3">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="mb-1"><strong>New enquiry received</strong> from customer@email.com</p>
+                                    <small class="text-muted">1 day ago</small>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item d-flex align-items-start mb-3">
+                                <div class="activity-icon bg-info text-white rounded-circle me-3">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="mb-1"><strong>New user registered:</strong> jane.doe@email.com</p>
+                                    <small class="text-muted">2 days ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="quick-actions-card">
+                    <div class="quick-actions-card-header">
+                        <h5 class="quick-actions-card-title">
+                            <i class="fas fa-bolt me-2"></i>Quick Actions
+                        </h5>
+                    </div>
+                    <div class="quick-actions-card-body">
+                        <div class="quick-actions-grid">
+                            <a href="{% url 'adminapp:addbook' %}" class="quick-action-item">
+                                <div class="quick-action-icon bg-primary text-white">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <span>Add Book</span>
+                            </a>
+                            
+                            <a href="{% url 'adminapp:addcat' %}" class="quick-action-item">
+                                <div class="quick-action-icon bg-success text-white">
+                                    <i class="fas fa-tag"></i>
+                                </div>
+                                <span>Add Category</span>
+                            </a>
+                            
+                            <a href="{% url 'adminapp:viewenqs' %}" class="quick-action-item">
+                                <div class="quick-action-icon bg-warning text-white">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <span>View Enquiries</span>
+                            </a>
+                            
+                            <a href="{% url 'adminapp:viewbook' %}" class="quick-action-item">
+                                <div class="quick-action-icon bg-info text-white">
+                                    <i class="fas fa-list"></i>
+                                </div>
+                                <span>Manage Books</span>
+                            </a>
+                            
+                            <a href="{% url 'adminapp:change_admin_password' %}" class="quick-action-item">
+                                <div class="quick-action-icon bg-danger text-white">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <span>Change Password</span>
+                            </a>
+                            
+                            <a href="#" class="quick-action-item">
+                                <div class="quick-action-icon bg-secondary text-white">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <span>Settings</span>
+                            </a>
+                            
+                            <a href="#" class="quick-action-item">
+                                <div class="quick-action-icon bg-dark text-white">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <span>Export Data</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.admin-dashboard {
+    padding: 2rem;
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+/* Welcome Header */
+.welcome-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.welcome-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.current-time {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Statistics Cards */
+.stat-card {
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card-body {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.stat-card-icon {
+    margin-right: 1rem;
+    opacity: 0.8;
+}
+
+.stat-card-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+}
+
+.stat-card-label {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.stat-card-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 1rem;
+    opacity: 0.8;
+}
+
+/* Chart Cards */
+.chart-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    height: 100%;
+}
+
+.chart-card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chart-card-title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.chart-card-body {
+    padding: 1.5rem;
+}
+
+.chart-placeholder {
+    min-height: 300px;
+}
+
+.chart-content {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+}
+
+.chart-stats .chart-stat {
+    text-align: center;
+}
+
+.chart-stats h6 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Category Stats */
+.category-stats {
+    padding: 0.5rem 0;
+}
+
+.category-stat-item {
+    padding: 0.5rem 0;
+}
+
+.category-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+/* Activity Cards */
+.activity-card, .quick-actions-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    height: 100%;
+}
+
+.activity-card-header, .quick-actions-card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.activity-card-title, .quick-actions-card-title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.activity-card-body, .quick-actions-card-body {
+    padding: 1.5rem;
+}
+
+.activity-item {
+    padding: 0.5rem 0;
+}
+
+.activity-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.activity-content p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Quick Actions */
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.quick-action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--text-dark);
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.quick-action-item:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+.quick-action-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.quick-action-item span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .admin-dashboard {
+        padding: 1rem;
+    }
+    
+    .welcome-header {
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .welcome-title {
+        font-size: 1.5rem;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-card-number {
+        font-size: 2rem;
+    }
+    
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-dashboard {
+        padding: 0.5rem;
+    }
+    
+    .welcome-header {
+        padding: 1rem;
+    }
+    
+    .chart-card-header {
+        padding: 1rem;
+    }
+    
+    .chart-card-body {
+        padding: 1rem;
+    }
+}
+
+/* Animations */
+.stat-card, .chart-card, .activity-card, .quick-actions-card {
+    animation: slideInUp 0.6s ease-out;
+}
+
+.stat-card:nth-child(2) { animation-delay: 0.1s; }
+.stat-card:nth-child(3) { animation-delay: 0.2s; }
+.stat-card:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Update current time
+    function updateTime() {
+        const now = new Date();
+        const timeString = now.toLocaleString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+        document.getElementById('currentTime').textContent = timeString;
+    }
+    
+    updateTime();
+    setInterval(updateTime, 1000);
+    
+    // Add hover effects to stat cards
+    const statCards = document.querySelectorAll('.stat-card');
+    statCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Add click effects to quick action items
+    const quickActionItems = document.querySelectorAll('.quick-action-item');
+    quickActionItems.forEach(item => {
+        item.addEventListener('click', function() {
+            // Add ripple effect
+            const ripple = document.createElement('div');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(255, 255, 255, 0.3)';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'ripple 0.6s linear';
+            ripple.style.left = '50%';
+            ripple.style.top = '50%';
+            ripple.style.width = '100px';
+            ripple.style.height = '100px';
+            ripple.style.marginLeft = '-50px';
+            ripple.style.marginTop = '-50px';
+            
+            this.style.position = 'relative';
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+    });
+    
+    // Add CSS for ripple effect
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+});
+</script>
+{% endblock %}

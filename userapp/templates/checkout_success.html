@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-body text-center p-5">
+          <h1 class="text-success mb-3"><i class="fas fa-check-circle me-2"></i>Payment Successful</h1>
+          <p class="lead">Thank you for your purchase! Your payment has been processed.</p>
+          <div class="mt-4 d-flex gap-2 justify-content-center">
+            <a href="/" class="btn btn-primary"><i class="fas fa-home me-1"></i>Go to Home</a>
+            <a href="/user/" class="btn btn-outline-secondary"><i class="fas fa-user me-1"></i>My Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

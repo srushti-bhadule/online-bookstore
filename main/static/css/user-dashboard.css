@@ -1,0 +1,88 @@
+/* User Dashboard Custom Styles
+   Scope: user dashboard pages using userapp/templates/userbase.html
+   Note: This file complements existing template CSS assets. Keep selectors specific to avoid conflicts. */
+
+:root {
+  --ud-primary: #2c5530;
+  --ud-bg: #f7f9fb;
+  --ud-card: #ffffff;
+  --ud-text: #2b2f32;
+  --ud-muted: #6c757d;
+  --ud-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+
+/* Layout tweaks */
+body[data-pc-theme="light"] {
+  background-color: var(--ud-bg);
+}
+
+.pc-sidebar .pc-navbar .pc-item .pc-link {
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--ud-text);
+}
+
+.pc-sidebar .pc-navbar .pc-item .pc-link:hover,
+.pc-sidebar .pc-navbar .pc-item .pc-link:focus {
+  background: rgba(44, 85, 48, 0.08);
+  color: var(--ud-primary);
+}
+
+.pc-sidebar .pc-navbar .pc-item .pc-micon {
+  color: var(--ud-muted);
+}
+
+/* Header */
+.pc-header .header-wrapper {
+  box-shadow: var(--ud-shadow);
+  background: var(--ud-card);
+  border-radius: 14px;
+  margin: 10px 10px 0 10px;
+  padding: 6px 12px;
+}
+
+.header-user-profile .user-avtar {
+  border: 2px solid rgba(44,85,48,0.15);
+}
+
+/* Content area */
+.pc-container .pc-content {
+  padding-top: 18px;
+}
+
+/* Cards within user pages */
+.ud-card {
+  background: var(--ud-card);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 14px;
+  box-shadow: var(--ud-shadow);
+  padding: 16px;
+}
+
+/* Buttons */
+.btn-ud-primary {
+  background: linear-gradient(135deg, var(--ud-primary), #1e3a22);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+}
+.btn-ud-primary:hover {
+  opacity: 0.95;
+}
+
+/* Tables */
+.table.ud-table thead th {
+  background: rgba(44,85,48,0.06);
+  color: var(--ud-text);
+  border-bottom-width: 1px;
+}
+
+/* Toast/message z-index safety */
+.swal2-container {
+  z-index: 1080 !important;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .pc-header .header-wrapper { border-radius: 10px; }
+}

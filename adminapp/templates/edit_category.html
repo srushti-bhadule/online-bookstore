@@ -1,0 +1,196 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block admin %}
+<div class="admin-dashboard">
+    <style>
+      /* Scoped styles to this page */
+      .admin-dashboard .card-custom {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        border: 1px solid #eef0f4;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        position: relative;
+      }
+      .admin-dashboard .card-custom::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 4px;
+        background: linear-gradient(135deg, var(--bs-primary), #6c63ff);
+      }
+      .admin-dashboard .card-custom:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      }
+      .admin-dashboard .form-control:focus {
+        border-color: var(--bs-primary);
+        box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+        transform: translateZ(0);
+      }
+      .admin-dashboard .welcome-header h1 { font-weight: 600; }
+      .admin-dashboard .btn-primary .fa-spinner { margin-right: .5rem; }
+    </style>
+    <!-- Header Section -->
+    <div class="welcome-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">✏️ Edit Category</h1>
+                <p class="mb-0">Update category information and details</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{% url 'adminapp:viewcat' %}" class="btn btn-light btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Categories
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Form -->
+    <div class="card-custom">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-edit me-2"></i>Edit Category: {{ category.name }}
+            </h5>
+        </div>
+        <div class="card-body p-4">
+            <form method="POST" id="editCategoryForm">
+                {% csrf_token %}
+                
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Category Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" 
+                                   value="{{ category.name }}" required>
+                            <div class="form-text">Enter a descriptive name for the category</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" 
+                                      rows="4" placeholder="Describe what this category contains...">{{ category.description|default:'' }}</textarea>
+                            <div class="form-text">Provide a brief description to help organize books</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-info-circle me-2"></i>Category Information
+                                </h6>
+                                <ul class="list-unstyled mb-0">
+                                    <li><strong>ID:</strong> #{{ category.id }}</li>
+                                    <li><strong>Created:</strong> —</li>
+                                    <li><strong>Status:</strong> 
+                                        <span class="badge bg-success">Active</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card bg-warning bg-opacity-10 mt-3">
+                            <div class="card-body">
+                                <h6 class="card-title text-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>Important Note
+                                </h6>
+                                <p class="card-text small mb-0">
+                                    Changing the category name will affect all books currently assigned to this category. 
+                                    Make sure this is what you want to do.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'adminapp:viewcat' %}" class="btn btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                    <div>
+                        <button type="button" class="btn btn-outline-danger me-2" onclick="deleteCategory({{ category.id }}, '{{ category.name }}')">
+                            <i class="fas fa-trash me-2"></i>Delete Category
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="fas fa-save me-2"></i>Update Category
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete "<strong id="categoryName"></strong>"?</p>
+                <p class="text-danger"><small>This action cannot be undone.</small></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <a href="{% url 'adminapp:delete_category' category.id %}" class="btn btn-danger">Delete Category</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Scoped behavior for this page
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('editCategoryForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const nameInput = document.getElementById('name');
+
+  // Form validation + submit UX (spinner + disable)
+  form.addEventListener('submit', function(e) {
+    const name = nameInput.value.trim();
+    if (!name || name.length < 2) {
+      e.preventDefault();
+      const msg = !name ? 'Please enter a category name.' : 'Category name must be at least 2 characters long.';
+      // Simple feedback
+      alert(msg);
+      nameInput.focus();
+      return;
+    }
+    // Button feedback to match login UX
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+    }
+  });
+
+  // Keyboard shortcut: Ctrl/Cmd + Enter to submit
+  form.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  // Initialize Bootstrap 5 tooltips (use data-bs-toggle="tooltip")
+  const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+  tooltipTriggerList.map(function (el) { return new bootstrap.Tooltip(el); });
+});
+
+// Delete confirmation
+function deleteCategory(categoryId, categoryName) {
+  document.getElementById('categoryName').textContent = categoryName;
+  const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+  deleteModal.show();
+}
+</script>
+{% endblock %}

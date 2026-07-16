@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% block title %}Fiction Books - Book Haven{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-12 text-center">
+        <h2 class="section-title"><i class="fas fa-magic me-2"></i>Fiction</h2>
+        <p class="section-subtitle">
+          Imaginative stories and creative narratives
+        </p>
+      </div>
+    </div>
+    <!-- Fiction Slider -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="splide" aria-label="Fiction Highlights Slider">
+          <div class="splide__track">
+            <ul class="splide__list">
+              <li class="splide__slide"> 
+                <img
+                  src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=500&fit=crop"
+                  alt="Fiction A"
+                  class="w-100 rounded-3 shadow-sm"
+                />
+              </li>
+              <li class="splide__slide">
+                <img
+                  src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=500&fit=crop"
+                  alt="Fiction B"
+                  class="w-100 rounded-3 shadow-sm"
+                />
+              </li>
+              <li class="splide__slide">
+                <img
+                  src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=800&h=500&fit=crop"
+                  alt="Fiction C"
+                  class="w-100 rounded-3 shadow-sm"
+                />
+              </li>
+              <li class="splide__slide">
+                <img
+                  src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=800&h=500&fit=crop"
+                  alt="Fiction D"
+                  class="w-100 rounded-3 shadow-sm"
+                />
+              </li>
+              <li class="splide__slide">
+                <img
+                  src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=500&fit=crop"
+                  alt="Fiction E"
+                  class="w-100 rounded-3 shadow-sm"
+                />
+              </li>
+              <li class="splide__slide">
+                <img
+                  src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=800&h=500&fit=crop"
+                  alt="Fiction F"
+                  class="w-100 rounded-3 shadow-sm"
+                />
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var el = document.querySelector(".splide");
+        if (el) {
+          var slider = new Splide(el, {
+            type: "loop",
+            drag: "free",
+            focus: "center",
+            perPage: 3,
+            gap: "1rem",
+            arrows: true,
+            pagination: false,
+            autoScroll: { speed: 1.0, pauseOnHover: true },
+            breakpoints: { 992: { perPage: 2 }, 576: { perPage: 1 } },
+          });
+          slider.mount(
+            window.splide && window.splide.Extensions
+              ? window.splide.Extensions
+              : undefined
+          );
+        }
+      });
+    </script>
+    <div class="row g-4">
+      <!-- Featured Collections -->
+      <section class="section-padding">
+        <div class="row mb-3 w-100 mx-0">
+          <div class="col-12 text-center">
+            <h3 class="section-title"><i class="fas fa-layer-group me-2"></i>Featured Collections</h3>
+            <p class="section-subtitle">Curated fiction themes</p>
+          </div>
+        </div>
+        <div class="row g-4 w-100 mx-0 mb-2">
+          <div class="col-6 col-md-3">
+            <a class="card card-custom h-100 text-decoration-none" href="#">
+              <img
+                class="card-img-top"
+                src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600&h=400&fit=crop"
+                alt="Fantasy"
+              />
+              <div class="card-body">
+                <div class="fw-semibold">Epic Fantasy</div>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-3">
+            <a class="card card-custom h-100 text-decoration-none" href="#">
+              <img
+                class="card-img-top"
+                src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=600&h=400&fit=crop"
+                alt="Romance"
+              />
+              <div class="card-body">
+                <div class="fw-semibold">Romance Picks</div>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-3">
+            <a class="card card-custom h-100 text-decoration-none" href="#">
+              <img
+                class="card-img-top"
+                src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&h=400&fit=crop"
+                alt="Thriller"
+              />
+              <div class="card-body">
+                <div class="fw-semibold">Thriller & Mystery</div>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-3">
+            <a class="card card-custom h-100 text-decoration-none" href="#">
+              <img
+                class="card-img-top"
+                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop"
+                alt="Classics"
+              />
+              <div class="card-body">
+                <div class="fw-semibold">Modern Classics</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Books -->
+      <div class="row mb-3 w-100 mx-0">
+        <div class="col-12 text-center">
+          <h3 class="section-title"><i class="fas fa-book me-2"></i>Featured Books</h3>
+          <p class="section-subtitle">Handpicked titles you'll love</p>
+          <div class="mb-3">
+            <a href="{% url 'featured_books' %}" class="btn btn-outline-primary">
+              <i class="fas fa-star me-2"></i>View All Featured Books
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4 w-100 mx-0 mb-2">
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-custom h-100">
+            <div class="card-img-wrapper position-relative overflow-hidden">
+              <img class="card-img-top" alt="Featured 1" src="https://images.unsplash.com/photo-1529651737248-dad5e287768e?w=800&h=600&fit=crop"/>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title mb-1">The Silent Grove</h6>
+              <p class="card-text text-muted small">A lyrical journey through hidden worlds.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-custom h-100">
+            <div class="card-img-wrapper position-relative overflow-hidden">
+              <img class="card-img-top" alt="Featured 2" src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=800&h=600&fit=crop"/>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title mb-1">Ink and Ember</h6>
+              <p class="card-text text-muted small">Fantasy tales forged in fire and fate.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-custom h-100">
+            <div class="card-img-wrapper position-relative overflow-hidden">
+              <img class="card-img-top" alt="Featured 3" src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=800&h=600&fit=crop"/>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title mb-1">Beneath the Lanterns</h6>
+              <p class="card-text text-muted small">Mystery woven under city lights.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-custom h-100">
+            <div class="card-img-wrapper position-relative overflow-hidden">
+              <img class="card-img-top" alt="Featured 4" src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=800&h=600&fit=crop"/>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title mb-1">Letters to the North</h6>
+              <p class="card-text text-muted small">Love and longing across the miles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coming Soon -->
+      <div class="row mb-3 w-100 mx-0 mt-5">
+        <div class="col-12 text-center">
+          <h3 class="section-title"><i class="fas fa-hourglass-half me-2"></i>Coming Soon</h3>
+          <p class="section-subtitle">Preview of upcoming fiction titles</p>
+        </div>
+      </div>
+      <div class="row g-4 w-100 mx-0 mb-2">
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-custom h-100">
+            <div class="card-img-wrapper position-relative overflow-hidden">
+              <img class="card-img-top" alt="Coming Soon 1" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop"/>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title mb-1">The Whispering Pages</h6>
+              <p class="card-text text-muted small">A haunting tale of memory and myth.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-custom h-100">
+            <div class="card-img-wrapper position-relative overflow-hidden">
+              <img class="card-img-top" alt="Coming Soon 2" src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?w=800&h=600&fit=crop"/>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title mb-1">Midnight Letters</h6>
+              <p class="card-text text-muted small">Intertwined destinies across continents.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-custom h-100">
+            <div class="card-img-wrapper position-relative overflow-hidden">
+              <img class="card-img-top" alt="Coming Soon 3" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&h=600&fit=crop"/>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title mb-1">Shadows of the Harbor</h6>
+              <p class="card-text text-muted small">Mystery and intrigue by the sea.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card card-custom h-100">
+            <div class="card-img-wrapper position-relative overflow-hidden">
+              <img class="card-img-top" alt="Coming Soon 4" src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=800&h=600&fit=crop"/>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title mb-1">Echoes in the Alley</h6>
+              <p class="card-text text-muted small">Urban tales of grit and wonder.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+</section>
+{% endblock %}

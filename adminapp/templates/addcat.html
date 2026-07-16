@@ -1,0 +1,190 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block admin %}
+<div class="admin-dashboard">
+    <!-- Header Section -->
+    <div class="welcome-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">📂 Add New Category</h1>
+                <p class="mb-0">Organize your books with well-defined categories</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{% url 'adminapp:viewcat' %}" class="btn btn-light btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Categories
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Category Form -->
+    <div class="card-custom">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-plus me-2"></i>Category Information
+            </h5>
+        </div>
+        <div class="card-body p-4">
+            <form method="POST" id="addCategoryForm">
+                {% csrf_token %}
+                
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Category Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" 
+                                   placeholder="e.g., Fiction, Science, History, Technology" required>
+                            <div class="form-text">Enter a descriptive and memorable category name</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Category Description</label>
+                            <textarea class="form-control" id="description" name="description" 
+                                      rows="4" placeholder="Describe what types of books belong in this category..."></textarea>
+                            <div class="form-text">Provide a brief description to help organize books effectively</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="icon" class="form-label">Category Icon</label>
+                            <select class="form-select" id="icon" name="icon">
+                                <option value="fas fa-book">📚 Book</option>
+                                <option value="fas fa-graduation-cap">🎓 Education</option>
+                                <option value="fas fa-flask">🧪 Science</option>
+                                <option value="fas fa-palette">🎨 Arts</option>
+                                <option value="fas fa-heart">❤️ Health</option>
+                                <option value="fas fa-briefcase">💼 Business</option>
+                                <option value="fas fa-code">💻 Technology</option>
+                                <option value="fas fa-leaf">🌱 Nature</option>
+                                <option value="fas fa-globe">🌍 Travel</option>
+                                <option value="fas fa-child">👶 Children</option>
+                            </select>
+                            <div class="form-text">Choose an icon that represents this category</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-info-circle me-2"></i>Form Guidelines
+                                </h6>
+                                <ul class="list-unstyled mb-0 small">
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Category name is required
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-tag text-info me-2"></i>
+                                        Use clear, descriptive names
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-sort text-warning me-2"></i>
+                                        Avoid overly specific categories
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-users text-success me-2"></i>
+                                        Think about user navigation
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card bg-primary bg-opacity-10 mt-3">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary">
+                                    <i class="fas fa-lightbulb me-2"></i>Category Tips
+                                </h6>
+                                <p class="card-text small mb-0">
+                                    Good categories help customers find books quickly. 
+                                    Consider how users might search for or browse books.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="card bg-success bg-opacity-10 mt-3">
+                            <div class="card-body">
+                                <h6 class="card-title text-success">
+                                    <i class="fas fa-examples me-2"></i>Examples
+                                </h6>
+                                <ul class="list-unstyled mb-0 small">
+                                    <li>• Fiction → Romance, Mystery, Fantasy</li>
+                                    <li>• Non-Fiction → History, Science, Self-Help</li>
+                                    <li>• Academic → Mathematics, Literature, Physics</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'adminapp:viewcat' %}" class="btn btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus me-2"></i>Create Category
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form validation
+document.getElementById('addCategoryForm').addEventListener('submit', function(e) {
+    const name = document.getElementById('name').value.trim();
+    
+    if (!name) {
+        e.preventDefault();
+        alert('Please enter a category name.');
+        return;
+    }
+    
+    if (name.length < 2) {
+        e.preventDefault();
+        alert('Category name must be at least 2 characters long.');
+        return;
+    }
+    
+    if (name.length > 50) {
+        e.preventDefault();
+        alert('Category name must be less than 50 characters long.');
+        return;
+    }
+});
+
+// Real-time validation feedback
+document.getElementById('name').addEventListener('input', function() {
+    const name = this.value.trim();
+    const feedback = this.parentNode.querySelector('.form-text');
+    
+    if (name.length < 2) {
+        this.classList.add('is-invalid');
+        feedback.textContent = 'Category name must be at least 2 characters long.';
+        feedback.classList.add('text-danger');
+    } else if (name.length > 50) {
+        this.classList.add('is-invalid');
+        feedback.textContent = 'Category name must be less than 50 characters long.';
+        feedback.classList.add('text-danger');
+    } else {
+        this.classList.remove('is-invalid');
+        feedback.textContent = 'Enter a descriptive and memorable category name';
+        feedback.classList.remove('text-danger');
+    }
+});
+
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+});
+</script>
+{% endblock %}

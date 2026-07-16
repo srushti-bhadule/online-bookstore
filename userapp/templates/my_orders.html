@@ -1,0 +1,77 @@
+{% extends 'userbase.html' %}
+{% load static %}
+{% block user %}
+<div class="container-fluid">
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="ud-card d-flex align-items-center justify-content-between flex-wrap">
+        <h4 class="mb-0">My Orders</h4>
+        <div class="text-muted small">A list of your completed purchases</div>
+      </div>
+    </div>
+
+    {% if orders %}
+      {% for order in orders %}
+      <div class="col-12">
+        <div class="ud-card">
+          <div class="d-flex justify-content-between flex-wrap align-items-center mb-3">
+            <div>
+              <div class="text-muted small">Order ID</div>
+              <h6 class="mb-0">#{{ order.id }}</h6>
+            </div>
+            <div>
+              <div class="text-muted small">Placed At</div>
+              <div>{{ order.placed_at|date:'Y-m-d H:i' }}</div>
+            </div>
+            <div>
+              <div class="text-muted small">Total</div>
+              <div class="fw-semibold">₹ {{ order.total|floatformat:2 }}</div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead>
+                <tr>
+                  <th style="width:64px"></th>
+                  <th>Title</th>
+                  <th>Author</th>
+                  <th class="text-center" style="width:120px">Qty</th>
+                  <th class="text-end" style="width:140px">Unit Price</th>
+                  <th class="text-end" style="width:140px">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in order.items %}
+                <tr>
+                  <td>
+                    {% if item.cover %}
+                      <img src="{{ item.cover }}" alt="cover" class="img-thumbnail" style="width:48px;height:48px;object-fit:cover;">
+                    {% else %}
+                      <img src="{% static 'img/book-placeholder.png' %}" alt="cover" class="img-thumbnail" style="width:48px;height:48px;object-fit:cover;">
+                    {% endif %}
+                  </td>
+                  <td>{{ item.title }}</td>
+                  <td class="text-muted">{{ item.author }}</td>
+                  <td class="text-center">{{ item.quantity }}</td>
+                  <td class="text-end">₹ {{ item.unit_price|floatformat:2 }}</td>
+                  <td class="text-end">₹ {{ item.subtotal|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <div class="ud-card text-center">
+          <p class="mb-2">You have no orders yet.</p>
+          <a href="{% url 'featured_books' %}" class="btn btn-ud-primary">Browse Books</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,267 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+
+{% block admin %}
+<div class="admin-dashboard">
+    <!-- Header Section -->
+    <div class="welcome-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">📚 Add New Book</h1>
+                <p class="mb-0">Expand your bookstore inventory with new titles</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{% url 'adminapp:viewbook' %}" class="btn btn-light btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Books
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Book Form -->
+    <div class="card-custom">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-plus me-2"></i>Book Information
+            </h5>
+        </div>
+        <div class="card-body p-4">
+            <form method="POST" enctype="multipart/form-data" id="addBookForm">
+                {% csrf_token %}
+                
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="title" class="form-label">Book Title *</label>
+                                <input type="text" class="form-control" id="title" name="title" 
+                                       placeholder="Enter book title" required>
+                                <div class="form-text">Enter the complete book title</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="author" class="form-label">Author *</label>
+                                <input type="text" class="form-control" id="author" name="author" 
+                                       placeholder="Enter author name" required>
+                                <div class="form-text">Enter the author's full name</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="language" class="form-label">Language *</label>
+                                <select class="form-select" id="language" name="language" required>
+                                    <option value="">Select Language</option>
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                    <option value="Spanish">Spanish</option>
+                                    <option value="French">French</option>
+                                    <option value="German">German</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="pages" class="form-label">Pages</label>
+                                <input type="number" class="form-control" id="pages" name="pages" 
+                                       placeholder="Number of pages" min="1">
+                                <div class="form-text">Number of pages in the book</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="category" class="form-label">Category *</label>
+                                <select class="form-select" id="category" name="category" required>
+                                    <option value="">Select a category</option>
+                                    {% for c in cats %}
+                                        <option value="{{ c.id }}">{{ c.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <div class="form-text">Choose the appropriate category</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="stock" class="form-label">Stock *</label>
+                                <input type="number" class="form-control" id="stock" name="stock" 
+                                       placeholder="Available quantity" min="0" required>
+                                <div class="form-text">Available quantity in stock</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="original_price" class="form-label">Original Price *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" id="original_price" name="original_price" 
+                                           placeholder="0.00" min="0" step="0.01" required>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="discounted_price" class="form-label">Discounted Price</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" id="discounted_price" name="discounted_price" 
+                                           placeholder="0.00" min="0" step="0.01">
+                                </div>
+                                <div class="form-text">Leave empty if no discount</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="cover_image" class="form-label">Cover Image *</label>
+                            <input type="file" class="form-control" id="cover_image" name="cover_image" 
+                                   accept="image/*" required>
+                            <div class="form-text">Upload a high-quality cover image (JPG, PNG, GIF)</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-info-circle me-2"></i>Form Guidelines
+                                </h6>
+                                <ul class="list-unstyled mb-0 small">
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Fields marked with * are required
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-image text-info me-2"></i>
+                                        Cover image should be clear and professional
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-tag text-warning me-2"></i>
+                                        Choose the most appropriate category
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-rupee-sign text-success me-2"></i>
+                                        Set competitive pricing
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card bg-primary bg-opacity-10 mt-3">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary">
+                                    <i class="fas fa-lightbulb me-2"></i>Quick Tips
+                                </h6>
+                                <p class="card-text small mb-0">
+                                    Make sure to provide accurate information about the book. 
+                                    A good description and proper categorization will help customers find your books easily.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="card bg-success bg-opacity-10 mt-3">
+                            <div class="card-body">
+                                <h6 class="card-title text-success">
+                                    <i class="fas fa-chart-line me-2"></i>Inventory Management
+                                </h6>
+                                <p class="card-text small mb-0">
+                                    Keep track of your stock levels. You can always update quantities later through the edit function.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'adminapp:viewbook' %}" class="btn btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus me-2"></i>Add Book to Inventory
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form validation
+document.getElementById('addBookForm').addEventListener('submit', function(e) {
+    const title = document.getElementById('title').value.trim();
+    const author = document.getElementById('author').value.trim();
+    const category = document.getElementById('category').value;
+    const stock = document.getElementById('stock').value;
+    const originalPrice = document.getElementById('original_price').value;
+    const discountedPrice = document.getElementById('discounted_price').value;
+    const coverImage = document.getElementById('cover_image').files[0];
+
+    if (!title || !author || !category || !stock || !originalPrice || !coverImage) {
+        e.preventDefault();
+        alert('Please fill in all required fields and upload a cover image.');
+        return;
+    }
+
+    if (discountedPrice && parseFloat(discountedPrice) >= parseFloat(originalPrice)) {
+        e.preventDefault();
+        alert('Discounted price must be less than original price.');
+        return;
+    }
+
+    if (stock < 0) {
+        e.preventDefault();
+        alert('Stock cannot be negative.');
+        return;
+    }
+
+    if (parseFloat(originalPrice) <= 0) {
+        e.preventDefault();
+        alert('Original price must be greater than zero.');
+        return;
+    }
+});
+
+// Price validation
+document.getElementById('discounted_price').addEventListener('input', function() {
+    const originalPrice = parseFloat(document.getElementById('original_price').value);
+    const discountedPrice = parseFloat(this.value);
+    
+    if (discountedPrice && discountedPrice >= originalPrice) {
+        this.setCustomValidity('Discounted price must be less than original price');
+        this.classList.add('is-invalid');
+    } else {
+        this.setCustomValidity('');
+        this.classList.remove('is-invalid');
+    }
+});
+
+// Image preview (optional enhancement)
+document.getElementById('cover_image').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        if (file.size > 5 * 1024 * 1024) { // 5MB limit
+            alert('Image file size should be less than 5MB.');
+            this.value = '';
+            return;
+        }
+        
+        if (!file.type.startsWith('image/')) {
+            alert('Please select a valid image file.');
+            this.value = '';
+            return;
+        }
+    }
+});
+
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+});
+</script>
+{% endblock %}

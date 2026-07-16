@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% block title %}Science Books - Book Haven{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <!-- Breadcrumbs -->
+    
+    <div class="row mb-4">
+      <div class="col-12 text-center">
+        <h2 class="section-title"><i class="fas fa-flask me-2"></i>Science</h2>
+        <p class="section-subtitle">Scientific discoveries and research</p>
+      </div>
+    </div>
+    <!-- Science Slider -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="splide" aria-label="Science Highlights Slider">
+          <div class="splide__track">
+            <ul class="splide__list">
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&h=500&fit=crop" alt="Science A" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=500&fit=crop" alt="Science B" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=800&h=500&fit=crop" alt="Science C" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=800&h=500&fit=crop" alt="Science D" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=500&fit=crop" alt="Science E" class="w-100 rounded-3 shadow-sm"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.querySelector('.splide');
+        if (el) {
+          var slider = new Splide(el, {
+            type: 'loop',
+            drag: 'free',
+            focus: 'center',
+            perPage: 3,
+            gap: '1rem',
+            arrows: true,
+            pagination: false,
+            autoScroll: { speed: 1.0, pauseOnHover: true },
+            breakpoints: { 992: { perPage: 2 }, 576: { perPage: 1 } }
+          });
+          slider.mount(window.splide && window.splide.Extensions ? window.splide.Extensions : undefined);
+        }
+      });
+    </script>
+    
+    
+
+    <!-- Featured Collections -->
+    <section class="section-padding">
+      <div class="row mb-3 w-100 mx-0">
+        <div class="col-12 text-center">
+          <h3 class="section-title"><i class="fas fa-layer-group me-2"></i>Featured Collections</h3>
+          <p class="section-subtitle">Curated science themes</p>
+        </div>
+      </div>
+      <div class="row g-4 w-100 mx-0 mb-2">
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop" alt="Physics"/>
+            <div class="card-body"><div class="fw-semibold">Physics Essentials</div></div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=600&h=400&fit=crop" alt="Biology"/>
+            <div class="card-body"><div class="fw-semibold">Life Sciences</div></div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=600&h=400&fit=crop" alt="Astronomy"/>
+            <div class="card-body"><div class="fw-semibold">Astronomy & Space</div></div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop" alt="Chemistry"/>
+            <div class="card-body"><div class="fw-semibold">Chemistry Corner</div></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Books -->
+    <div class="row mb-3 w-100 mx-0">
+      <div class="col-12 text-center">
+        <h3 class="section-title"><i class="fas fa-book me-2"></i>Featured Books</h3>
+        <p class="section-subtitle">Handpicked science reads</p>
+        <div class="mb-3">
+          <a href="{% url 'featured_books' %}" class="btn btn-outline-primary">
+            <i class="fas fa-star me-2"></i>View All Featured Books
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4 w-100 mx-0 mb-2">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Quantum Realms" src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Quantum Realms</h6>
+            <p class="card-text text-muted small">A beginner's guide to the subatomic world.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Life Unseen" src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Life Unseen</h6>
+            <p class="card-text text-muted small">Microbes shaping our planet and health.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Starscape" src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Starscape</h6>
+            <p class="card-text text-muted small">Exploring galaxies and the expanding universe.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Elements at Work" src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Elements at Work</h6>
+            <p class="card-text text-muted small">Chemistry in everyday life.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+    <!-- Coming Soon -->
+    <div class="row mb-3 w-100 mx-0 mt-5">
+      <div class="col-12 text-center">
+        <h3 class="section-title"><i class="fas fa-hourglass-half me-2"></i>Coming Soon</h3>
+        <p class="section-subtitle">Exciting science titles arriving shortly</p>
+      </div>
+    </div>
+    <div class="row g-4 w-100 mx-0 mb-2">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 1" src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">The Quantum Next</h6>
+            <p class="card-text text-muted small">New breakthroughs in particle physics.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 2" src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Hidden Microcosm</h6>
+            <p class="card-text text-muted small">Exploring the unseen biological world.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 3" src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Beyond the Nebula</h6>
+            <p class="card-text text-muted small">Journeys to the edge of the cosmos.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 4" src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Everyday Chemistry 2.0</h6>
+            <p class="card-text text-muted small">Modern materials shaping our lives.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,614 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile - Book Haven{% endblock %}
+
+{% block content %}
+<section class="edit-profile-section section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="edit-profile-card bg-white rounded-4 shadow-lg p-5">
+                    <div class="text-center mb-4">
+                        <div class="edit-icon mb-3">
+                            <i class="fas fa-user-edit fa-3x text-primary"></i>
+                        </div>
+                        <h2 class="fw-bold text-dark">Edit Profile</h2>
+                        <p class="text-muted">Update your personal information</p>
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data" class="edit-profile-form">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <!-- Personal Information -->
+                            <div class="col-12">
+                                <h5 class="section-title mb-3">
+                                    <i class="fas fa-user me-2"></i>Personal Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ user_form.first_name.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-user me-2 text-primary"></i>First Name
+                                    </label>
+                                    {{ user_form.first_name }}
+                                    {% if user_form.first_name.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in user_form.first_name.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ user_form.last_name.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-user me-2 text-primary"></i>Last Name
+                                    </label>
+                                    {{ user_form.last_name }}
+                                    {% if user_form.last_name.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in user_form.last_name.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ user_form.phone_number.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-phone me-2 text-primary"></i>Phone Number
+                                    </label>
+                                    {{ user_form.phone_number }}
+                                    {% if user_form.phone_number.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in user_form.phone_number.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ user_form.date_of_birth.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-calendar me-2 text-primary"></i>Date of Birth
+                                    </label>
+                                    {{ user_form.date_of_birth }}
+                                    {% if user_form.date_of_birth.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in user_form.date_of_birth.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="form-group mb-3">
+                                    <label for="{{ user_form.profile_picture.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-image me-2 text-primary"></i>Profile Picture
+                                    </label>
+                                    {{ user_form.profile_picture }}
+                                    {% if user_form.profile_picture.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in user_form.profile_picture.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="form-group mb-4">
+                                    <label for="{{ user_form.bio.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-quote-left me-2 text-primary"></i>Bio
+                                    </label>
+                                    {{ user_form.bio }}
+                                    {% if user_form.bio.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in user_form.bio.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <!-- Address Information -->
+                            <div class="col-12">
+                                <h5 class="section-title mb-3 mt-4">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Address Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="form-group mb-3">
+                                    <label for="{{ profile_form.address.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-home me-2 text-primary"></i>Address
+                                    </label>
+                                    {{ profile_form.address }}
+                                    {% if profile_form.address.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.address.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ profile_form.city.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-city me-2 text-primary"></i>City
+                                    </label>
+                                    {{ profile_form.city }}
+                                    {% if profile_form.city.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.city.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ profile_form.state.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-map me-2 text-primary"></i>State
+                                    </label>
+                                    {{ profile_form.state }}
+                                    {% if profile_form.state.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.state.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ profile_form.country.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-globe me-2 text-primary"></i>Country
+                                    </label>
+                                    {{ profile_form.country }}
+                                    {% if profile_form.country.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.country.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label for="{{ profile_form.postal_code.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-mail-bulk me-2 text-primary"></i>Postal Code
+                                    </label>
+                                    {{ profile_form.postal_code }}
+                                    {% if profile_form.postal_code.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.postal_code.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <!-- Social Media -->
+                            <div class="col-12">
+                                <h5 class="section-title mb-3 mt-4">
+                                    <i class="fas fa-share-alt me-2"></i>Social Media
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ profile_form.website.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-globe me-2 text-primary"></i>Website
+                                    </label>
+                                    {{ profile_form.website }}
+                                    {% if profile_form.website.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.website.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ profile_form.linkedin.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fab fa-linkedin me-2 text-primary"></i>LinkedIn
+                                    </label>
+                                    {{ profile_form.linkedin }}
+                                    {% if profile_form.linkedin.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.linkedin.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ profile_form.twitter.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fab fa-twitter me-2 text-primary"></i>Twitter
+                                    </label>
+                                    {{ profile_form.twitter }}
+                                    {% if profile_form.twitter.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.twitter.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label for="{{ profile_form.facebook.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fab fa-facebook me-2 text-primary"></i>Facebook
+                                    </label>
+                                    {{ profile_form.facebook }}
+                                    {% if profile_form.facebook.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.facebook.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <!-- Preferences -->
+                            <div class="col-12">
+                                <h5 class="section-title mb-3 mt-4">
+                                    <i class="fas fa-cog me-2"></i>Preferences
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <div class="form-check">
+                                        {{ profile_form.newsletter_subscription }}
+                                        <label class="form-check-label" for="{{ profile_form.newsletter_subscription.id_for_label }}">
+                                            <i class="fas fa-envelope me-1"></i>Newsletter Subscription
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <div class="form-check">
+                                        {{ profile_form.email_notifications }}
+                                        <label class="form-check-label" for="{{ profile_form.email_notifications.id_for_label }}">
+                                            <i class="fas fa-bell me-1"></i>Email Notifications
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <div class="form-check">
+                                        {{ profile_form.sms_notifications }}
+                                        <label class="form-check-label" for="{{ profile_form.sms_notifications.id_for_label }}">
+                                            <i class="fas fa-sms me-1"></i>SMS Notifications
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="form-group mb-4">
+                                    <label for="{{ profile_form.profile_visibility.id_for_label }}" class="form-label fw-semibold">
+                                        <i class="fas fa-eye me-2 text-primary"></i>Profile Visibility
+                                    </label>
+                                    {{ profile_form.profile_visibility }}
+                                    {% if profile_form.profile_visibility.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in profile_form.profile_visibility.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Buttons -->
+                        <div class="form-actions d-flex gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg flex-fill">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                            <a href="{% url 'profile' %}" class="btn btn-outline-secondary btn-lg flex-fill">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+:root {
+    --primary-color: #2c5530;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+    --border-color: #dee2e6;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+    --shadow-heavy: rgba(0, 0, 0, 0.2);
+}
+
+.edit-profile-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: calc(100vh - 200px);
+    padding: 3rem 0;
+}
+
+.edit-profile-card {
+    border: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.edit-profile-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px var(--shadow-medium);
+}
+
+.edit-icon {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.edit-icon i {
+    filter: drop-shadow(0 4px 8px var(--shadow-light));
+}
+
+.section-title {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem !important;
+    font-weight: 600;
+}
+
+/* Form Controls */
+.form-control {
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.875rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    background: #fff;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(44, 85, 48, 0.15);
+    background: #fff;
+    transform: translateY(-1px);
+}
+
+.form-select {
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.875rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    background: #fff;
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(44, 85, 48, 0.15);
+}
+
+.form-label {
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-label i {
+    width: 1.25rem;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Checkbox Styling */
+.form-check-input {
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.2rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(44, 85, 48, 0.15);
+}
+
+.form-check-label {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 0.875rem 1.5rem;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1e3a22 100%);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1e3a22 0%, var(--primary-color) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--shadow-heavy);
+}
+
+.btn-outline-secondary {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+/* File Input Styling */
+input[type="file"] {
+    cursor: pointer;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 1rem;
+    font-weight: 500;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+    background: #1e3a22;
+}
+
+/* Textarea */
+textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Success/Error States */
+.form-control.is-valid {
+    border-color: var(--success-color);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger-color);
+}
+
+.invalid-feedback {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Form Actions */
+.form-actions {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .edit-profile-card {
+        padding: 2.5rem !important;
+        margin: 0 1rem;
+    }
+    
+    .edit-profile-section {
+        padding: 2rem 0;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .edit-profile-section {
+        padding: 1.5rem 0;
+    }
+    
+    .edit-profile-card {
+        padding: 2rem !important;
+        margin: 0 0.5rem;
+    }
+}
+
+/* Animations */
+.edit-profile-card {
+    animation: slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Icon Enhancements */
+.fas, .fab {
+    transition: all 0.3s ease;
+}
+
+.form-label i:hover {
+    transform: scale(1.1);
+    color: var(--primary-color);
+}
+</style>
+{% endblock %}

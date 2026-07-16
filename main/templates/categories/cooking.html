@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+{% block title %}Cooking Books - Book Haven{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <!-- Breadcrumbs -->
+    
+    <div class="row mb-4">
+      <div class="col-12 text-center">
+        <h2 class="section-title"><i class="fas fa-utensils me-2"></i>Cooking</h2>
+        <p class="section-subtitle">Culinary arts and recipes</p>
+      </div>
+    </div>
+    <!-- Cooking Slider -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="splide" aria-label="Cooking Highlights Slider">
+          <div class="splide__track">
+            <ul class="splide__list">
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&h=500&fit=crop" alt="Cooking A" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=800&h=500&fit=crop" alt="Cooking B" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=800&h=500&fit=crop" alt="Cooking C" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?w=800&h=500&fit=crop" alt="Cooking D" class="w-100 rounded-3 shadow-sm"></li>
+              <li class="splide__slide"><img src="https://images.unsplash.com/photo-1543357480-c60d40007a3d?w=800&h=500&fit=crop" alt="Cooking E" class="w-100 rounded-3 shadow-sm"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.querySelector('.splide');
+        if (el) {
+          var slider = new Splide(el, {
+            type: 'loop',
+            drag: 'free',
+            focus: 'center',
+            perPage: 3,
+            gap: '1rem',
+            arrows: true,
+            pagination: false,
+            autoScroll: { speed: 1.0, pauseOnHover: true },
+            breakpoints: { 992: { perPage: 2 }, 576: { perPage: 1 } }
+          });
+          slider.mount(window.splide && window.splide.Extensions ? window.splide.Extensions : undefined);
+        }
+      });
+    </script>
+    
+    
+
+    <!-- Featured Collections -->
+    <section class="section-padding">
+      <div class="row mb-3 w-100 mx-0">
+        <div class="col-12 text-center">
+          <h3 class="section-title"><i class="fas fa-layer-group me-2"></i>Featured Collections</h3>
+          <p class="section-subtitle">Curated cooking themes</p>
+        </div>
+      </div>
+      <div class="row g-4 w-100 mx-0 mb-2">
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600&h=400&fit=crop" alt="Quick Meals"/>
+            <div class="card-body"><div class="fw-semibold">Quick Meals</div></div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?w=600&h=400&fit=crop" alt="Baking"/>
+            <div class="card-body"><div class="fw-semibold">Baking & Desserts</div></div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?w=600&h=400&fit=crop" alt="Healthy"/>
+            <div class="card-body"><div class="fw-semibold">Healthy Eating</div></div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="card card-custom h-100 text-decoration-none" href="#">
+            <img class="card-img-top" src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&h=400&fit=crop" alt="World"/>
+            <div class="card-body"><div class="fw-semibold">World Cuisine</div></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Books -->
+    <div class="row mb-3 w-100 mx-0">
+      <div class="col-12 text-center">
+        <h3 class="section-title"><i class="fas fa-book me-2"></i>Featured Books</h3>
+        <p class="section-subtitle">Chef-recommended reads</p>
+        <div class="mb-3">
+          <a href="{% url 'featured_books' %}" class="btn btn-outline-primary">
+            <i class="fas fa-star me-2"></i>View All Featured Books
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4 w-100 mx-0 mb-2">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Featured 1" src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Kitchen Alchemy</h6>
+            <p class="card-text text-muted small">Science-backed techniques for perfect dishes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Featured 2" src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Bake the World</h6>
+            <p class="card-text text-muted small">From breads to desserts around the globe.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Featured 3" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Everyday Healthy</h6>
+            <p class="card-text text-muted small">Nourishing meals for busy schedules.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Featured 4" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Fire & Flavor</h6>
+            <p class="card-text text-muted small">Mastering the grill and bold spices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coming Soon -->
+    <div class="row mb-3 w-100 mx-0 mt-5">
+      <div class="col-12 text-center">
+        <h3 class="section-title"><i class="fas fa-hourglass-half me-2"></i>Coming Soon</h3>
+        <p class="section-subtitle">Fresh culinary titles on the way</p>
+      </div>
+    </div>
+    <div class="row g-4 w-100 mx-0 mb-2">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 1" src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Bake Better</h6>
+            <p class="card-text text-muted small">Next-level breads and pastries.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 2" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Fit in the Kitchen</h6>
+            <p class="card-text text-muted small">Healthy meals without compromise.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 3" src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Street Food Stories</h6>
+            <p class="card-text text-muted small">Global flavors from bustling streets.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom h-100">
+          <div class="card-img-wrapper position-relative overflow-hidden">
+            <img class="card-img-top" alt="Coming Soon 4" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&h=600&fit=crop"/>
+          </div>
+          <div class="card-body">
+            <h6 class="card-title mb-1">Fire & Smoke</h6>
+            <p class="card-text text-muted small">Master the grill and live fire cooking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+{% endblock %}
