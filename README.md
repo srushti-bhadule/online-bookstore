@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Book Haven - Modern Bookstore Management System
 
 A comprehensive, responsive Django-based bookstore management system with modern UI/UX design.
@@ -239,3 +240,7 @@ For support and questions:
 ---
 
 **Book Haven** - Your Gateway to Literary Excellence 📚
+=======
+# online-bookstore
+An Online Bookstore web application developed using Django, HTML, CSS, JavaScript, and SQLite. It allows users to browse books, search by category, registration/login, manage a shopping cart, place orders, and enables administrators to manage books, users, and orders.
+>>>>>>> 0574e4b5264e2581d94ca66e7e3a066531ed4b31
